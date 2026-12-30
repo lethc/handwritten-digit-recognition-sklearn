@@ -1,7 +1,7 @@
 [project]
-name = "entregable"
+name = "handwritten-digit-recognition-sklearn"
 version = "0.1.0"
-description = "Add your description here"
+description = "Reconocimiento de dígitos manuscritos con una red neuronal convolucional"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [

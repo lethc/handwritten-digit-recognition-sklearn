@@ -6,13 +6,16 @@ from sklearn.datasets import load_digits
 from sklearn.model_selection import train_test_split
 import seaborn as sns
 
+# Semilla fija para que el resultado se repita en cada ejecución
+tf.keras.utils.set_random_seed(42)
+
 # 1. Cargar dataset load_digits
 digits = load_digits()
 X = digits.images  # imágenes de 8x8 píxeles
 y = digits.target  # etiquetas del 0 al 9
 
-# 2. Normalizar dividiendo entre 255
-X = X / 255.0
+# 2. Normalizar dividiendo entre 16, el valor máximo de un píxel en load_digits
+X = X / 16.0
 
 # 3. Agregar canal de color para capas convolucionales (8,8,1)
 X = X.reshape(X.shape[0], 8, 8, 1)
@@ -81,4 +84,13 @@ plt.figure(figsize=(4, 4))
 plt.imshow(muestra.reshape(8, 8), cmap='gray')
 plt.title(f"PREDICCIÓN INDIVIDUAL\nReal: {etiqueta_real} → Predicho: {pred_clase}")
 plt.axis('off')
+plt.show()
+
+# 9. Matriz de confusión: qué dígitos confunde la red
+plt.figure(figsize=(7, 6))
+sns.heatmap(confusion_matrix(y_test, y_pred), annot=True, fmt='d', cmap='Blues', cbar=False)
+plt.title('Matriz de confusión')
+plt.xlabel('Predicción')
+plt.ylabel('Etiqueta real')
+plt.tight_layout()
 plt.show()
